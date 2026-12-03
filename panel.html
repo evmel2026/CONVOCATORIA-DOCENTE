@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="1.9.2">
+<meta name="version" content="1.9.5">
 <meta name="theme-color" content="#061A20">
 <meta name="description" content="Registro Docente 2027 · Escuela de Agentes de Seguridad · DCFyCCCO">
 <title>Base Docente · DCFyCCCO</title>
@@ -349,6 +349,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
 .fx-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .fx-acts .btn{flex:1 1 auto}
 
+#ups.solo-cv [data-g]:not([data-g=cv]){display:none}
+
 /* ===== PANEL ===== */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
 .top h1{font-size:32px;line-height:1.05}
@@ -467,7 +469,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
     </div>
     <div class="nota">La Secretaría Académica analizará cada registro y se comunicará con cada docente para coordinar las instancias siguientes.</div>
 
-    <div class="sec-t"><div class="k">Documentación</div><h2>Qué vas a necesitar</h2><p>Para <b>personal policial retirado</b> y <b>profesionales civiles</b>. El personal policial en actividad no presenta documentación. PDF o foto · máximo 10 MB por archivo.</p></div>
+    <div class="sec-t"><div class="k">Documentación</div><h2>Qué vas a necesitar</h2><p>Todos los docentes pueden adjuntar su <b>Currículum Vitae</b>. La documentación personal corresponde al <b>personal policial retirado</b> y a <b>profesionales civiles</b>; el personal en actividad no la presenta. La documentación que no adjuntes al registrarte podés presentarla en forma presencial el día de la entrevista. PDF o foto · máximo 10 MB por archivo.</p></div>
     <div id="docInfo"></div>
 
     <div class="endcta" id="cta2">
@@ -550,7 +552,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
 
       <div class="card st hidden" data-step="3">
         <div class="st-h"><span class="k">4</span><div><h2>Documentación</h2><p>PDF o foto · máx. 10 MB por archivo. Podés agregar varios archivos en cada ítem.</p></div></div>
-        <div class="exento hidden" id="exento"><i>✓</i><div><b>El personal policial en actividad no presenta documentación.</b><br>Podés continuar al paso siguiente.</div></div>
+        <div class="exento hidden" id="exento"><i>✓</i><div><b>El personal policial en actividad no presenta documentación.</b><br>Si querés, podés adjuntar tu Currículum Vitae.</div></div>
         <div id="ups"></div>
       </div>
 
@@ -559,7 +561,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
         <dl class="resumen" id="resumen"></dl>
         <div class="lbl">Condiciones del ejercicio docente — ciclo lectivo 2027:</div>
         <div class="comp">
-          <div><i>1</i><span>Seré convocado/a a una <b>entrevista personal</b> con la Secretaría Académica.</span></div>
+          <div><i>1</i><span>Seré convocado/a a una <b>entrevista personal</b> con la Secretaría Académica, en la que podré presentar en forma presencial la documentación que no haya adjuntado.</span></div>
           <div><i>2</i><span>Suscribiré el <b>contrato</b> y el <b>acta acuerdo</b> correspondientes, tanto si continúo como si me incorporo.</span></div>
           <div><i>3</i><span>Remitiré <b>semanalmente la planificación</b> de mis clases a la Secretaría Académica.</span></div>
           <div><i>4</i><span>Participaré de las <b>jornadas periódicas de trabajo</b> a cargo del Jefe de la Secretaría Académica del DCFyCCCO, junto con personal del Departamento.</span></div>
@@ -634,6 +636,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
         <button class="btn sm ghost" onclick="abrirConfig()">⚙ Registro y link</button>
         <button class="btn sm dark" onclick="exportar()">⬇ Excel</button>
         <button class="btn sm dark" onclick="bajarTodo()">⬇ Toda la documentación</button>
+        <button class="btn sm dark" id="bCVs" onclick="bajarCVs()">📋 Todos los CV</button>
         <button class="btn sm ghost" onclick="abrirClave()">🔑 Contraseña</button>
         <button class="btn sm ghost hidden" id="bInst" onclick="instalar()">📲 Instalar app</button>
         <button class="btn sm ghost" onclick="salir()">Salir</button>
@@ -689,6 +692,7 @@ const fDia = s => s ? String(s).slice(0,10).split('-').reverse().join('/') : '';
 const edad = s => { if(!s) return ''; const n = new Date(s+'T12:00:00'), h = new Date(); let e = h.getFullYear()-n.getFullYear(); if(h < new Date(h.getFullYear(), n.getMonth(), n.getDate())) e--; return e; };
 const EST_TXT = {pendiente:'Registrado', preseleccionado:'Preseleccionado', entrevistado:'Entrevistado', designado:'Convocado', descartado:'No convocado'};
 const CATS = [
+  {id:'cv',       g:'cv',   ico:'📋', t:'Currículum Vitae', d:'PDF, Word o foto'},
   {id:'dni',      g:'ya',   ico:'🪪', t:'DNI – anverso y reverso', d:'Fotocopia o foto de ambos lados', req:true},
   {id:'cuil',     g:'ya',   ico:'🧾', t:'Constancia de CUIL', d:'Se descarga desde la web de ANSES', req:true},
   {id:'titulo',   g:'ya',   ico:'🎓', t:'Último título educativo', d:'Nivel secundario, terciario o universitario', req:true},
@@ -700,11 +704,12 @@ const CATS = [
   {id:'cursos',   g:'opc',  ico:'📜', t:'Certificados de cursos', d:'Capacitaciones y especializaciones'}
 ];
 const GRUPOS = {
-  ya:   {t:'Documentación obligatoria', e:'Retirados y civiles', d:'Se adjunta al momento de registrarte.'},
-  venc: {t:'Documentación con vencimiento', e:'Opcional al registrarte', d:'Como tienen vencimiento, se presentan con la fecha más cercana al inicio del cursado. Podés adjuntarlos ahora; si no, la Secretaría Académica los solicitará oportunamente.'},
+  cv:   {t:'Currículum Vitae', e:'Opcional · todos los docentes', d:'Podés adjuntar tu CV, cualquiera sea tu situación.'},
+  ya:   {t:'Documentación requerida', e:'Retirados y civiles', d:'Si no la adjuntás ahora, podés continuar con el registro y presentarla en forma presencial el día de la entrevista.'},
+  venc: {t:'Documentación con vencimiento', e:'Opcional al registrarte', d:'Como tienen vencimiento, se presentan con la fecha más cercana al inicio del cursado. Podés adjuntarlos ahora o presentarlos en forma presencial el día de la entrevista.'},
   opc:  {t:'Opcional', e:'Opcional', d:''}
 };
-const CHECK = CATS.filter(c=>c.g!=='opc');
+const CHECK = CATS.filter(c=>c.g==='ya'||c.g==='venc');
 function docEstado(d){
   const tiene = new Set((d.docs||[]).map(x=>x.cat));
   if(d.situacion==='actividad') return {ok:0, tot:0, falta:[], tiene, exento:true};
@@ -712,10 +717,11 @@ function docEstado(d){
   return {ok:CHECK.length-falta.length, tot:CHECK.length, falta, tiene};
 }
 const CAT_TXT = Object.fromEntries(CATS.map(c=>[c.id,c.t]));
-const ZIPN = {dni:'1_DNI',cuil:'2_CUIL',titulo:'3_Ultimo_titulo',ant_prov:'4_Antecedentes_provincial',ant_nac:'5_Antecedentes_nacional',medico:'6_Certificado_medico',cbu:'7_CBU',sufragio:'8_Constancia_sufragio',cursos:'9_Cursos'};
-const CAT_CORTO = {dni:'DNI',cuil:'CUIL',titulo:'Título',ant_prov:'Antec. provincial',ant_nac:'Antec. nacional',medico:'Cert. médico',cbu:'CBU',sufragio:'Sufragio',cursos:'Cursos'};
+const ZIPN = {cv:'0_Curriculum_Vitae',dni:'1_DNI',cuil:'2_CUIL',titulo:'3_Ultimo_titulo',ant_prov:'4_Antecedentes_provincial',ant_nac:'5_Antecedentes_nacional',medico:'6_Certificado_medico',cbu:'7_CBU',sufragio:'8_Constancia_sufragio',cursos:'9_Cursos'};
+const CAT_CORTO = {cv:'CV',dni:'DNI',cuil:'CUIL',titulo:'Título',ant_prov:'Antec. provincial',ant_nac:'Antec. nacional',medico:'Cert. médico',cbu:'CBU',sufragio:'Sufragio',cursos:'Cursos'};
 const MAX = 10*1024*1024;
-const TIPOS = ['application/pdf','image/jpeg','image/png','image/webp'];
+const DOCX = ['application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+const TIPOS = ['application/pdf','image/jpeg','image/png','image/webp', ...DOCX];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -763,7 +769,7 @@ function atras(){
 }
 
 function siguiente(){
-  if(!validarPaso(paso)) return mostrarError(paso===3 ? 'Adjuntá la documentación obligatoria: D.N.I., constancia de CUIL y último título.' : 'Revisá los campos marcados en rojo.');
+  if(!validarPaso(paso)) return mostrarError('Revisá los campos marcados en rojo.');
   if(paso < PASOS.length-1) mostrarPaso(paso+1); else enviar();
 }
 
@@ -789,7 +795,6 @@ function validarPaso(n){
     if(!frm.situacion.value) marcar($('#sitChips'));
     if(frm.fecha_ingreso.value && new Date(frm.fecha_ingreso.value) > new Date()) marcar(frm.fecha_ingreso);
   }
-  if(n===3 && frm.situacion.value!=='actividad') CATS.filter(c=>c.req).forEach(c => { if(!BOX.r[c.id].length) marcar(document.getElementById('up-r-'+c.id)); });
   if(n===4){ ['1','2'].forEach(i => { if(!$('#acepto'+i).checked) marcar($('#chk'+i)); }); }
   return ok;
 }
@@ -806,7 +811,7 @@ function actualizarSituacion(){
   $('#lblFIng').innerHTML = (pol ? 'Fecha de ingreso a la institución policial' : 'Fecha de ingreso al lugar en el que trabaja') + ast;
   $('#lblCargo').innerHTML = (A ? 'Cargo o función que ocupa en la unidad' : 'Cargo o función que ocupa') + ast + opc;
   $('#lblHor').innerHTML = (A ? 'Horario que cumple en la unidad' : 'Horario que cumple') + ast + opc;
-  $('#exento').classList.toggle('hidden', !A); $('#ups').classList.toggle('hidden', A);
+  $('#exento').classList.toggle('hidden', !A); $('#ups').classList.toggle('solo-cv', A);
 }
 frm.querySelectorAll('[name=condicion_docente]').forEach(r=>r.addEventListener('change', () => {
   $('#condChips').classList.remove('bad');
@@ -847,10 +852,10 @@ const BOX = {r:Object.fromEntries(CATS.map(c=>[c.id,[]])), c:Object.fromEntries(
 function armarUps(k, cont, tiene={}){
   let html = '', g0 = null;
   CATS.forEach(c => {
-    if(c.g!==g0){ g0 = c.g; html += `<div class="grp"><b>${GRUPOS[c.g].t}</b>${GRUPOS[c.g].d?`<span>${GRUPOS[c.g].d}</span>`:''}</div>`; }
-    html += `<div class="up" id="up-${k}-${c.id}">
-      <div class="up-h"><i>${c.ico}</i><div><b>${c.t}${tiene[c.id]?'<span class="okb">✓ Ya cargado</span>':''}</b><small>${c.d}${c.req&&k==='r'?(c.d?' · ':'')+'<em>Obligatorio</em>':''}</small></div>
-        <label class="addf">+ Agregar<input type="file" multiple accept="application/pdf,image/*" data-k="${k}" data-cat="${c.id}"></label></div>
+    if(c.g!==g0){ g0 = c.g; html += `<div class="grp" data-g="${c.g}"><b>${GRUPOS[c.g].t}</b>${GRUPOS[c.g].d?`<span>${GRUPOS[c.g].d}</span>`:''}</div>`; }
+    html += `<div class="up" data-g="${c.g}" id="up-${k}-${c.id}">
+      <div class="up-h"><i>${c.ico}</i><div><b>${c.t}${tiene[c.id]?'<span class="okb">✓ Ya cargado</span>':''}</b><small>${c.d}${c.req&&k==='r'?(c.d?' · ':'')+'<em>Requerida</em>':''}</small></div>
+        <label class="addf">+ Agregar<input type="file" multiple accept="application/pdf,image/*${c.id==='cv'?',.doc,.docx':''}" data-k="${k}" data-cat="${c.id}"></label></div>
       <div class="files" id="fl-${k}-${c.id}"></div></div>`;
   });
   cont.innerHTML = html;
@@ -861,6 +866,8 @@ async function alElegir(e){
   for(const f of [...e.target.files]){
     let file = f;
     if(file.type.startsWith('image/')) file = await comprimir(file);
+    if(!file.type && /\.docx?$/i.test(file.name)) file = new File([file], file.name, {type: /\.docx$/i.test(file.name) ? DOCX[1] : DOCX[0]});
+    if(DOCX.includes(file.type) && cat!=='cv'){ toast(`"${f.name}": en este ítem subí PDF o foto`); continue; }
     if(!TIPOS.includes(file.type)){ toast(`"${f.name}": formato no admitido (usá PDF, JPG o PNG)`); continue; }
     if(file.size > MAX){ toast(`"${f.name}" supera los 10 MB`); continue; }
     BOX[k][cat].push({id:uid(), file, url: file.type.startsWith('image/') ? URL.createObjectURL(file) : null});
@@ -871,7 +878,7 @@ async function alElegir(e){
 }
 function pintarArchivos(k, cat){
   document.getElementById(`fl-${k}-${cat}`).innerHTML = BOX[k][cat].map(a => `
-    <div class="fi">${a.url ? `<img class="th" src="${a.url}" alt="">` : '<div class="th">PDF</div>'}
+    <div class="fi">${a.url ? `<img class="th" src="${a.url}" alt="">` : `<div class="th">${DOCX.includes(a.file.type)?'DOC':'PDF'}</div>`}
       <span class="nm">${esc(a.file.name)}</span><span class="sz">${fmtSz(a.file.size)}</span>
       <button type="button" title="Quitar" onclick="quitar('${k}','${cat}','${a.id}')">×</button></div>`).join('');
 }
@@ -879,8 +886,8 @@ function quitar(k, cat, id){ BOX[k][cat] = BOX[k][cat].filter(a=>a.id!==id); pin
 const cantArch = k => CATS.reduce((a,c)=>a+BOX[k][c.id].length,0);
 armarUps('r', $('#ups'));
 
-async function subirArchivos(k, carpeta, prog){
-  const lista = CATS.flatMap(c => BOX[k][c.id].map((a,i) => ({cat:c.id, i, a})));
+async function subirArchivos(k, carpeta, prog, solo){
+  const lista = CATS.filter(c => !solo || solo.includes(c.id)).flatMap(c => BOX[k][c.id].map((a,i) => ({cat:c.id, i, a})));
   const t = Date.now().toString(36), docs = [];
   for(let n=0; n<lista.length; n++){
     const {cat,i,a} = lista[n];
@@ -946,7 +953,7 @@ async function enviar(){
       if(ya) return fin('Ya existe un registro con ese D.N.I. o L.P. Si necesitás modificar algún dato, comunicate con la Secretaría Académica.');
     }
     const carpeta = (EDIT && EDIT.carpeta) || `${new Date().getFullYear()}/${v('dni').replace(/\D/g,'')}-${uid().slice(0,8)}`;
-    const docs = s==='actividad' ? [] : await subirArchivos('r', carpeta, ov.set);
+    const docs = await subirArchivos('r', carpeta, ov.set, s==='actividad' ? ['cv'] : null);
     ov.set('Guardando tus datos…');
     const p = {
       apellido:v('apellido'), nombre:v('nombre'), dni:v('dni'), telefono:v('telefono'), email:v('email'), ciudad:v('ciudad'),
@@ -976,7 +983,7 @@ async function enviar(){
     $('#okTxt').textContent = EDIT
       ? `${v('nombre').trim()} ${v('apellido').trim()}, los cambios quedaron guardados. Tu número de registro se mantiene.`
       : `${v('nombre').trim()} ${v('apellido').trim()}, tus datos quedaron guardados en la base docente del DCFyCCCO.`;
-    $('#okPend').innerHTML = pend.length ? `<div class="nota" style="text-align:left;max-width:460px;margin:0 auto 14px"><b>Documentación con vencimiento pendiente:</b> ${pend.map(c=>CAT_CORTO[c.id]).join(', ')}.<br>Como tiene vencimiento, la Secretaría Académica la solicitará con la fecha más cercana al inicio del cursado.</div>` : '';
+    $('#okPend').innerHTML = pend.length ? `<div class="nota" style="text-align:left;max-width:460px;margin:0 auto 14px"><b>Documentación pendiente:</b> ${pend.map(c=>CAT_CORTO[c.id]).join(', ')}.<br>Podés presentarla en forma presencial el día de la entrevista personal.</div>` : '';
     $('#vOk').classList.remove('hidden');
     window.scrollTo({top:0,behavior:'smooth'});
   }catch(err){
@@ -1046,7 +1053,7 @@ async function enviarComp(){
 }
 
 function armarListaDocs(){
-  $('#docInfo').innerHTML = ['ya','venc','opc'].map(g => `
+  $('#docInfo').innerHTML = ['cv','ya','venc','opc'].map(g => `
     <div class="docg"><h3>${GRUPOS[g].t.replace('Documentación ','').replace(/^./,x=>x.toUpperCase())} <em>${GRUPOS[g].e}</em></h3>${GRUPOS[g].d?`<p>${GRUPOS[g].d}</p>`:'<p></p>'}
       <ul>${CATS.filter(c=>c.g===g).map(c=>`<li><i>${c.ico}</i><div><b>${c.t}</b>${c.d?`<small>${c.d}</small>`:''}</div></li>`).join('')}</ul></div>`).join('');
 }
@@ -1142,7 +1149,7 @@ function render(){
         <div class="pills"><span class="pill p-${d.situacion}">${SIT_TXT[d.situacion]}</span>${d.condicion_docente?`<span class="pill p-${condK(d.condicion_docente)}">${COND_TXT[d.condicion_docente]}</span>`:''}</div></div>
       ${d.unidad?`<div class="meta">📍 ${esc(d.unidad)}</div>`:''}
       <div class="mat">📚 ${esc(d.materias)}</div>
-      <div class="ft"><span>#${pad(d.nro)} · ${fmtFecha(d.creado)} · ${docEstado(d).exento ? '<span class="dok">📎 No requiere</span>' : `<span class="${docEstado(d).falta.length?'':'dok'}">📎 ${docEstado(d).ok}/${docEstado(d).tot}</span>`}</span><b class="e-${d.estado}">● ${EST_TXT[d.estado]||d.estado}</b></div>
+      <div class="ft"><span>#${pad(d.nro)} · ${fmtFecha(d.creado)} · ${(d.docs||[]).some(x=>x.cat==='cv') ? '<span class="dok">📋 CV</span> · ' : ''}${docEstado(d).exento ? '<span class="dok">📎 No requiere</span>' : `<span class="${docEstado(d).falta.length?'':'dok'}">📎 ${docEstado(d).ok}/${docEstado(d).tot}</span>`}</span><b class="e-${d.estado}">● ${EST_TXT[d.estado]||d.estado}</b></div>
     </div>`).join('') : '<div class="empty">No hay docentes que coincidan.</div>';
 }
 ['fQ','fSit','fMat','fEst','fCiu','fDoc'].forEach(id => $('#'+id).addEventListener('input', render));
@@ -1163,6 +1170,7 @@ async function ver(id){
     <h3 style="margin-top:12px">${esc(d.apellido.toUpperCase())}, ${esc(d.nombre)}</h3>
     <div class="fx-acts">
       <button class="btn sm dark" id="bFicha" onclick="bajarFicha('${d.id}')">📄 Ficha del docente (PDF)</button>
+      ${docs.some(x=>x.cat==='cv')?`<button class="btn sm ghost" id="bCV" onclick="bajarCV('${d.id}')">📋 Su Currículum Vitae</button>`:''}
       ${docs.length?`<button class="btn sm ghost" id="bZip" onclick="bajarZip('${d.id}')">📎 Su documentación (ZIP)</button>`:''}
       <button class="btn sm ghost" id="bLeg" onclick="bajarZip('${d.id}',true)">🗂 Legajo completo (ZIP)</button>
     </div>
@@ -1245,9 +1253,10 @@ function fichaHTML(d){
   const mats = (d.materias||'').split(';').map(x=>x.trim()).filter(Boolean);
   const k = condK(d.condicion_docente);
   const kc = {actual:'#16A34A', anterior:'#D97706', primera:'#2563EB'}[k] || '#0F8F8A';
-  const docsHtml = de.exento
-    ? '<p class="fx-p">No corresponde: personal policial en actividad.</p>'
-    : `<div class="fx-chk">${CHECK.map(c=>`<div class="${de.tiene.has(c.id)?'si':'no'}"><i>${de.tiene.has(c.id)?'✓':'—'}</i>${c.t}</div>`).join('')}</div>`;
+  const cvLn = `<div class="fx-chk" style="margin-bottom:8px"><div class="${de.tiene.has('cv')?'si':'no'}"><i>${de.tiene.has('cv')?'✓':'—'}</i>Currículum Vitae ${de.tiene.has('cv')?'presentado':'no presentado'}</div></div>`;
+  const docsHtml = cvLn + (de.exento
+    ? '<p class="fx-p">Documentación personal: no corresponde (personal policial en actividad).</p>'
+    : `<div class="fx-chk">${CHECK.map(c=>`<div class="${de.tiene.has(c.id)?'si':'no'}"><i>${de.tiene.has(c.id)?'✓':'—'}</i>${c.t}</div>`).join('')}</div>`);
   return `<div class="fx">
   <style>
     .fx{width:794px;min-height:1123px;background:#fff;color:#0B2A33;font-family:"Plus Jakarta Sans",Arial,sans-serif;position:relative}
@@ -1412,6 +1421,7 @@ function libroExcel(L){
     'Cargo o función':d.cargo||'', 'Horario':d.horario||'',
     'Experiencia en la Escuela':COND_TXT[d.condicion_docente]||'', 'Materia/s que dicta':d.materia_actual||'',
     'Materias de interés':d.materias, 'Título':d.titulo||'', 'Cursos realizados':d.cursos||'', 'Otra experiencia docente':d.experiencia||'', 'Opinión / observaciones':d.observaciones||'',
+    'CV':(d.docs||[]).some(x=>x.cat==='cv')?'Sí':'No',
     ...Object.fromEntries(CHECK.map(c=>[CAT_CORTO[c.id], docEstado(d).exento?'—':docEstado(d).tiene.has(c.id)?'Sí':'Pendiente'])),
     'Doc. completa':docEstado(d).exento?'No requiere':docEstado(d).falta.length?'No':'Sí', 'Archivos':(d.docs||[]).length, 'Estado':EST_TXT[d.estado]||d.estado, 'Notas':d.notas||''
   }));
@@ -1439,6 +1449,36 @@ async function firmar(paths){
 function descargar(blob, nombre){
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 60000);
+}
+const extDe = x => ((x.nombre||'').match(/\.[a-z0-9]{2,5}$/i)||[''])[0].toLowerCase() || (x.tipo==='application/pdf'?'.pdf':'');
+async function bajarCV(id){
+  const d = DATA.find(x=>x.id===id), cvs = (d.docs||[]).filter(x=>x.cat==='cv'), b = $('#bCV'), txt = b.textContent;
+  b.disabled = true; b.textContent = 'Descargando…';
+  try{
+    const urls = await firmar(cvs.map(x=>x.path));
+    for(let i=0;i<cvs.length;i++){
+      const r = await fetch(urls[cvs[i].path]); if(!r.ok) throw 0;
+      descargar(await r.blob(), `${baseNombre(d)}_CV${cvs.length>1?'_'+(i+1):''}${extDe(cvs[i])}`);
+    }
+  }catch(e){ toast('No se pudo descargar el CV'); }
+  b.disabled = false; b.textContent = txt;
+}
+async function bajarCVs(){
+  const L = filtrados().filter(d=>(d.docs||[]).some(x=>x.cat==='cv'));
+  if(!L.length) return toast('Ningún docente de la lista cargó su CV');
+  const b = $('#bCVs'), txt = b.textContent; b.disabled = true;
+  try{
+    const zip = new JSZip(); let n = 0;
+    for(const d of L){
+      const cvs = d.docs.filter(x=>x.cat==='cv'), urls = await firmar(cvs.map(x=>x.path));
+      for(let i=0;i<cvs.length;i++){
+        b.textContent = `CV ${++n}…`;
+        const r = await fetch(urls[cvs[i].path]); if(r.ok) zip.file(`${baseNombre(d)}_CV${cvs.length>1?'_'+(i+1):''}${extDe(cvs[i])}`, await r.blob());
+      }
+    }
+    descargar(await zip.generateAsync({type:'blob'}), `Curriculums_Docentes_2027.zip`);
+  }catch(e){ toast('No se pudieron descargar los CV'); }
+  b.disabled = false; b.textContent = txt;
 }
 async function bajarTodo(){
   const L = filtrados().filter(d=>(d.docs||[]).length).sort((a,b)=>a.nro-b.nro);
