@@ -466,9 +466,9 @@ html[data-conv=pro] .solo-doc{display:none!important}
 
     <div class="sec-t solo-pro"><div class="k">Perfiles</div><h2>A quiénes buscamos</h2><p>Podés postularte a uno o más perfiles.</p></div>
     <div class="perfs-pro solo-pro">
-      <div class="pp prio"><em class="tag-prio">Prioridad</em><i>🧩</i><b>Psicopedagogía</b><span>Acompañamiento de los procesos de aprendizaje de los aspirantes.</span></div>
+      <div class="pp"><i>🧩</i><b>Psicopedagoga</b><span>Acompañamiento de los procesos de aprendizaje de los aspirantes.</span></div>
       <div class="pp"><i>🧠</i><b>Psicología</b><span>Acompañamiento y orientación de los aspirantes durante su formación.</span></div>
-      <div class="pp"><i>📚</i><b>Dictado de clases</b><span>Doctrina · Alfabetización · Derechos Humanos · Perspectiva de Género · Educación Física.</span></div>
+      <div class="pp"><i>📚</i><b>Dictado de clases</b><span>Alfabetización · Derechos Humanos · Perspectiva de Género · Educación Física.</span></div>
     </div>
     <div class="sec-t solo-doc"><div class="k">Destinatarios</div><h2>Personal policial y profesionales civiles</h2></div>
     <div class="perf solo-doc">
@@ -570,7 +570,7 @@ html[data-conv=pro] .solo-doc{display:none!important}
         <div class="st-h"><span class="k">3</span><div><h2 class="solo-doc">Experiencia y materias</h2><h2 class="solo-pro">Perfil y formación</h2><p class="solo-doc">Tu experiencia en la Escuela y las materias que te interesa dictar.</p><p class="solo-pro">Elegí uno o más perfiles a los que te postulás.</p></div></div>
         <div class="lbl solo-pro">Perfil al que me postulo <b>*</b></div>
         <div class="chips solo-pro" id="perfChips">
-          <label class="chip"><input type="checkbox" name="perfil" value="Psicopedagogía"><strong>Psicopedagogía</strong><em>Acompañamiento del aprendizaje</em><span class="tag-prio">Prioridad</span></label>
+          <label class="chip"><input type="checkbox" name="perfil" value="Psicopedagoga"><strong>Psicopedagoga</strong><em>Acompañamiento del aprendizaje</em></label>
           <label class="chip"><input type="checkbox" name="perfil" value="Psicología"><strong>Psicología</strong><em>Acompañamiento y orientación</em></label>
           <label class="chip"><input type="checkbox" name="perfil" value="Dictado de clases"><strong>Dictado de clases</strong><em>En las materias habilitadas</em></label>
         </div>
@@ -746,7 +746,7 @@ const SIT_TXT = {actividad:'En actividad', retirado:'Retirado/a', civil:'Civil'}
 const COND_TXT = {actual:'Dicta actualmente', anterior:'Dictó en años anteriores', primera:'Primera vez', continua:'Dicta actualmente', nuevo:'Primera vez'};
 const condK = c => ({continua:'actual', nuevo:'primera'})[c] || c || '';
 const PRO = document.documentElement.dataset.conv === 'pro';
-const MATERIAS_PRO = ['Doctrina e Identidad Profesional','Alfabetización Académica y Estrategias Comunicacionales','Derechos Humanos','Perspectivas de Género y Diversidad','Educación Física Policial'];
+const MATERIAS_PRO = ['Alfabetización Académica y Estrategias Comunicacionales','Derechos Humanos','Perspectivas de Género y Diversidad','Educación Física Policial'];
 const MATERIAS_DOC = ['Educación Física Policial','Defensa Policial','Doctrina e Identidad Profesional','Manejo de Armas de Fuego, Tiro y Equipamiento','Alfabetización Académica y Estrategias Comunicacionales','Tránsito y Conducción Vehicular Policial','Marco Legal de Actuación Policial','Seguridad Pública y Estrategias de Intervención Preventiva','Abordaje y Resolución Alternativa de Conflictos','Prevención Integral del Delito','Problemática Delictual','Técnicas de Investigación Criminal','Actuación Policial Frente a Emergencias y Siniestros','Derechos Humanos','Legislación Policial','Procedimientos Policiales','Perspectivas de Género y Diversidad'];
 const MATERIAS = PRO ? MATERIAS_PRO : MATERIAS_DOC;
 const norm = s => (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -1233,7 +1233,7 @@ function render(){
   const c = (k,v) => DATA_T.filter(d=>d[k]===v).length;
   const cp = p => DATA_T.filter(d=>(d.perfiles||'').includes(p)).length;
   $('#stats').innerHTML = (PRO_T ? [
-    ['Registrados',DATA_T.length],['Psicopedagogía',cp('Psicopedagogía')],['Psicología',cp('Psicología')],
+    ['Registrados',DATA_T.length],['Psicopedagoga',cp('Psicopedag')],['Psicología',cp('Psicología')],
     ['Dictado de clases',cp('Dictado de clases')],['Doc. completa',DATA_T.filter(d=>!docEstado(d).falta.length).length],['Convocados',c('estado','designado')]
   ] : [
     ['Registrados',DATA.length],['En actividad',c('situacion','actividad')],['Retirados',c('situacion','retirado')],
