@@ -409,6 +409,28 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
 .toggle input:checked{background:var(--grad)}
 .toggle input:checked::after{left:23px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--pri);color:var(--onpri);padding:12px 20px;border-radius:99px;font-size:14px;font-weight:600;z-index:99;box-shadow:var(--glow)}
+
+/* ===== CONVOCATORIA PROFESIONALES DE LA EDUCACIÓN (1.9.7) ===== */
+[data-color=lila]{--c1:#6D28D9;--c2:#8B5CF6;--c3:#C4B5FD;--herobase:linear-gradient(160deg,#2A1650,#110A24)}
+[data-mode=light][data-color=lila]{--bg:#F5F2FC;--field:#F9F6FE;--herobase:linear-gradient(165deg,#3B1F70,#170C30)}
+html:not([data-conv=pro]) .solo-pro{display:none!important}
+html[data-conv=pro] .solo-doc{display:none!important}
+.perfs-pro{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:720px){.perfs-pro{grid-template-columns:1fr}}
+.perfs-pro .pp{position:relative;padding:18px 18px 16px;border-radius:20px;background:var(--card);border:1px solid var(--cardb);box-shadow:var(--sh)}
+.perfs-pro .pp i{font-style:normal;font-size:26px;display:block;margin-bottom:8px}
+.perfs-pro .pp b{display:block;font-size:17px;color:var(--ink)}
+.perfs-pro .pp span{display:block;font-size:13px;color:var(--mut);margin-top:4px;line-height:1.45}
+.perfs-pro .pp.prio{border-color:var(--c2);box-shadow:0 0 0 1px var(--c2),var(--sh)}
+.tag-prio{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:var(--grad);color:#fff}
+#perfChips .chip{position:relative}
+#perfChips .tag-prio{top:8px;right:8px}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.ptabs button{font:inherit;font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--tx);cursor:pointer}
+.ptabs button b{margin-left:6px;opacity:.75}
+.ptabs button.on{background:var(--grad);color:#fff;border-color:transparent}
+.pill.p-perfil{background:rgba(139,92,246,.16);color:var(--c3)}
+[data-mode=light] .pill.p-perfil{color:#5B21B6}
 </style>
 </head>
 <body>
@@ -431,9 +453,12 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
         <span>DCFyCCCO<small>Escuela de Agentes de Seguridad</small></span>
       </div>
       <div><div class="badge" id="badge"><i></i> Registro abierto</div></div>
-      <h1>Registro<br>Docente <span class="hlt">2027</span></h1>
-      <p class="lead">La Secretaría Académica del DCFyCCCO convoca al personal policial en actividad, al personal en situación de retiro y a profesionales civiles a integrar el Registro Docente de la Escuela de Agentes de Seguridad para el ciclo lectivo 2027. Completá tus datos, tus antecedentes y tu documentación para participar de la conformación del cuerpo docente.</p>
-      <div class="lema"><i></i><p>Detrás de cada Agente de Seguridad, <span>hay un docente que lo formó.</span></p></div>
+      <h1 class="solo-doc">Registro<br>Docente <span class="hlt">2027</span></h1>
+      <h1 class="solo-pro">Profesionales de la <span class="hlt">Educación</span></h1>
+      <p class="lead solo-pro">La Secretaría Académica del DCFyCCCO convoca a <b>profesionales de la educación del Consejo Provincial de Educación</b> a sumarse al acompañamiento de la formación de los Aspirantes a Agentes de Seguridad durante el ciclo lectivo 2027. Buscamos especialmente profesionales de <b>Psicopedagogía</b> y también de <b>Psicología</b>. Quienes lo deseen pueden postularse, además, para el dictado de clases.</p>
+      <p class="lead solo-doc">La Secretaría Académica del DCFyCCCO convoca al personal policial en actividad, al personal en situación de retiro y a profesionales civiles a integrar el Registro Docente de la Escuela de Agentes de Seguridad para el ciclo lectivo 2027. Completá tus datos, tus antecedentes y tu documentación para participar de la conformación del cuerpo docente.</p>
+      <div class="lema solo-doc"><i></i><p>Detrás de cada Agente de Seguridad, <span>hay un docente que lo formó.</span></p></div>
+      <div class="lema solo-pro"><i></i><p>Acompañar cada trayectoria, <span>fortalecer cada formación.</span></p></div>
       <div id="cfgMsg" style="margin-top:18px"></div>
       <div class="cta" id="cta1">
         <button class="btn lg" onclick="empezar()">Completar mi registro <span class="ar">→</span></button>
@@ -441,15 +466,21 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
       </div>
     </header>
 
-    <div class="sec-t"><div class="k">Destinatarios</div><h2>Personal policial y profesionales civiles</h2></div>
-    <div class="perf">
+    <div class="sec-t solo-pro"><div class="k">Perfiles</div><h2>A quiénes buscamos</h2><p>Podés postularte a uno o más perfiles.</p></div>
+    <div class="perfs-pro solo-pro">
+      <div class="pp prio"><em class="tag-prio">Prioridad</em><i>🧩</i><b>Psicopedagogía</b><span>Acompañamiento de los procesos de aprendizaje de los aspirantes.</span></div>
+      <div class="pp"><i>🧠</i><b>Psicología</b><span>Acompañamiento y orientación de los aspirantes durante su formación.</span></div>
+      <div class="pp"><i>📚</i><b>Dictado de clases</b><span>Doctrina · Alfabetización · Derechos Humanos · Perspectiva de Género · Educación Física.</span></div>
+    </div>
+    <div class="sec-t solo-doc"><div class="k">Destinatarios</div><h2>Personal policial y profesionales civiles</h2></div>
+    <div class="perf solo-doc">
       <span><i>👮</i>Personal policial en actividad</span>
       <span><i>🎖️</i>Personal policial retirado</span>
       <span><i>👤</i>Profesionales civiles</span>
     </div>
 
     <div class="sec-t"><div class="k">Ciclo lectivo 2027</div><h2>Formación de Aspirantes a Agentes de Seguridad</h2>
-      <p>El cuerpo docente cumple un rol central en la formación de los futuros Agentes de Seguridad. Cada docente es parte fundamental del proceso formativo.</p></div>
+      <p class="solo-doc">El cuerpo docente cumple un rol central en la formación de los futuros Agentes de Seguridad. Cada docente es parte fundamental del proceso formativo.</p><p class="solo-pro">Tu aporte profesional acompaña el proceso formativo de los futuros Agentes de Seguridad.</p></div>
     <div class="ciclo">
       <div><b>9</b><span>meses de cursado</span></div>
       <div><b>Mar – Dic</b><span>clases presenciales</span></div>
@@ -457,9 +488,20 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
       <div><b>AM · PM</b><span>por la mañana y/o tarde</span></div>
     </div>
 
-    <div class="sec-t" style="margin-top:34px"><div class="k">Condiciones</div><h2>Ejercicio de la función docente</h2>
+    <div class="sec-t solo-pro" style="margin-top:34px"><div class="k">Condiciones</div><h2>Cómo sigue el proceso</h2><p>Las siguientes condiciones rigen para quienes se incorporen durante el ciclo lectivo 2027.</p></div>
+    <div class="saber solo-pro">
+      <div class="sb"><div class="big">01</div><div class="n">🗣️</div><h3>Entrevista personal</h3>
+        <p>La Secretaría Académica coordinará con cada profesional registrado una <b>entrevista personal</b>.</p></div>
+      <div class="sb"><div class="big">02</div><div class="n">✍️</div><h3>Contrato y acta acuerdo</h3>
+        <p>Quienes se incorporen suscribirán el <b>contrato</b> y el <b>acta acuerdo</b> correspondientes.</p></div>
+      <div class="sb"><div class="big">03</div><div class="n">🗓️</div><h3>Trabajo articulado</h3>
+        <p>Las tareas se coordinan con la Secretaría Académica. Quienes dicten clases remitirán <b>semanalmente</b> la planificación.</p></div>
+      <div class="sb"><div class="big">04</div><div class="n">🤝</div><h3>Jornadas institucionales</h3>
+        <p>Participación en <b>jornadas periódicas de trabajo</b> a cargo del Jefe de la Secretaría Académica del DCFyCCCO, junto con personal del Departamento.</p></div>
+    </div>
+    <div class="sec-t solo-doc" style="margin-top:34px"><div class="k">Condiciones</div><h2>Ejercicio de la función docente</h2>
       <p>Las siguientes condiciones rigen para todo el cuerpo docente de la Escuela durante el ciclo lectivo 2027.</p></div>
-    <div class="saber">
+    <div class="saber solo-doc">
       <div class="sb"><div class="big">01</div><div class="n">🗣️</div><h3>Entrevista personal</h3>
         <p>La Secretaría Académica coordinará con cada docente registrado una <b>entrevista personal</b>.</p></div>
       <div class="sb"><div class="big">02</div><div class="n">✍️</div><h3>Contrato y acta acuerdo</h3>
@@ -469,13 +511,15 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
       <div class="sb"><div class="big">04</div><div class="n">🤝</div><h3>Jornadas institucionales</h3>
         <p>El cuerpo docente participará de <b>jornadas periódicas de trabajo</b> a cargo del Jefe de la Secretaría Académica del DCFyCCCO, junto con personal del Departamento.</p></div>
     </div>
-    <div class="nota">La Secretaría Académica analizará cada registro y se comunicará con cada docente para coordinar las instancias siguientes.</div>
+    <div class="nota solo-doc">La Secretaría Académica analizará cada registro y se comunicará con cada docente para coordinar las instancias siguientes.</div>
+    <div class="nota solo-pro">La Secretaría Académica analizará cada registro y se comunicará con cada profesional para coordinar las instancias siguientes.</div>
 
-    <div class="sec-t"><div class="k">Documentación</div><h2>Qué vas a necesitar</h2><p>Todos los docentes pueden adjuntar su <b>Currículum Vitae</b>. La documentación personal corresponde al <b>personal policial retirado</b> y a <b>profesionales civiles</b>; el personal en actividad no la presenta. La documentación que no adjuntes al registrarte podés presentarla en forma presencial el día de la entrevista. PDF o foto · máximo 10 MB por archivo.</p></div>
+    <div class="sec-t solo-pro"><div class="k">Documentación</div><h2>Qué vas a necesitar</h2><p>Podés adjuntar tu <b>Currículum Vitae</b> y tu documentación personal. La que no adjuntes al registrarte podés presentarla en forma presencial el día de la entrevista. PDF o foto · máximo 10 MB por archivo.</p></div>
+    <div class="sec-t solo-doc"><div class="k">Documentación</div><h2>Qué vas a necesitar</h2><p>Todos los docentes pueden adjuntar su <b>Currículum Vitae</b>. La documentación personal corresponde al <b>personal policial retirado</b> y a <b>profesionales civiles</b>; el personal en actividad no la presenta. La documentación que no adjuntes al registrarte podés presentarla en forma presencial el día de la entrevista. PDF o foto · máximo 10 MB por archivo.</p></div>
     <div id="docInfo"></div>
 
     <div class="endcta" id="cta2">
-      <div><h3>Formá parte del cuerpo docente 2027</h3><p>Completá el registro con tus datos y tu documentación.</p></div>
+      <div class="solo-doc"><h3>Formá parte del cuerpo docente 2027</h3><p>Completá el registro con tus datos y tu documentación.</p></div><div class="solo-pro"><h3>Sumate como profesional de la educación</h3><p>Completá el registro con tus datos, tu perfil y tu documentación.</p></div>
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:10px"><button class="btn dark lg" onclick="empezar()">Completar mi registro <span class="ar">→</span></button></div>
     </div>
   </section>
@@ -504,16 +548,17 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
       </div>
 
       <div class="card st hidden" data-step="1">
-        <div class="st-h"><span class="k">2</span><div><h2>Situación y datos laborales</h2><p>Indicá tu situación actual y tu lugar de trabajo.</p></div></div>
-        <div class="lbl">Situación <b>*</b></div>
-        <div class="chips" id="sitChips">
+        <div class="st-h"><span class="k">2</span><div><h2 class="solo-doc">Situación y datos laborales</h2><h2 class="solo-pro">Datos laborales</h2><p class="solo-doc">Indicá tu situación actual y tu lugar de trabajo.</p><p class="solo-pro">Indicá dónde trabajás actualmente.</p></div></div>
+        <div class="lbl solo-doc">Situación <b>*</b></div>
+        <div class="chips solo-doc" id="sitChips">
           <label class="chip"><input type="radio" name="situacion" value="actividad"><strong>En actividad</strong><em>Personal policial</em></label>
           <label class="chip"><input type="radio" name="situacion" value="retirado"><strong>Retirado/a</strong><em>Personal policial</em></label>
           <label class="chip"><input type="radio" name="situacion" value="civil"><strong>Civil</strong><em>Profesional civil</em></label>
         </div>
         <div class="grid hidden" id="sitCampos" style="margin-top:16px">
           <label class="f pol"><span id="lblJer">Jerarquía</span><input name="jerarquia" placeholder="Ej.: Sargento"></label>
-          <label class="f"><span>L.P. N° <small style="font-weight:500;color:var(--mut)">(si corresponde)</small></span><input name="lp"></label>
+          <label class="f solo-doc"><span>L.P. N° <small style="font-weight:500;color:var(--mut)">(si corresponde)</small></span><input name="lp"></label>
+          <label class="f solo-pro"><span>Matrícula profesional <small style="font-weight:500;color:var(--mut)">(si corresponde)</small></span><input name="matricula"></label>
           <div class="sub">Datos laborales</div>
           <label class="f full"><span id="lblUnidad">Unidad donde presta servicio o lugar laboral</span><input name="unidad"></label>
           <label class="f full"><span id="lblUDom">Domicilio de la unidad o lugar laboral</span><input name="unidad_domicilio" placeholder="Calle, número, localidad"></label>
@@ -524,17 +569,23 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
       </div>
 
       <div class="card st hidden" data-step="2">
-        <div class="st-h"><span class="k">3</span><div><h2>Experiencia y materias</h2><p>Tu experiencia en la Escuela y las materias que te interesa dictar.</p></div></div>
-        <div class="lbl">Experiencia docente en la Escuela</div>
-        <div class="chips" id="condChips">
+        <div class="st-h"><span class="k">3</span><div><h2 class="solo-doc">Experiencia y materias</h2><h2 class="solo-pro">Perfil y formación</h2><p class="solo-doc">Tu experiencia en la Escuela y las materias que te interesa dictar.</p><p class="solo-pro">Elegí uno o más perfiles a los que te postulás.</p></div></div>
+        <div class="lbl solo-pro">Perfil al que me postulo <b>*</b></div>
+        <div class="chips solo-pro" id="perfChips">
+          <label class="chip"><input type="checkbox" name="perfil" value="Psicopedagogía"><strong>Psicopedagogía</strong><em>Acompañamiento del aprendizaje</em><span class="tag-prio">Prioridad</span></label>
+          <label class="chip"><input type="checkbox" name="perfil" value="Psicología"><strong>Psicología</strong><em>Acompañamiento y orientación</em></label>
+          <label class="chip"><input type="checkbox" name="perfil" value="Dictado de clases"><strong>Dictado de clases</strong><em>En las materias habilitadas</em></label>
+        </div>
+        <div class="lbl solo-doc">Experiencia docente en la Escuela</div>
+        <div class="chips solo-doc" id="condChips">
           <label class="chip k-actual"><input type="radio" name="condicion_docente" value="actual"><strong><span class="dot"></span>Actualmente dicto clases</strong><em>Ciclo lectivo en curso</em></label>
           <label class="chip k-anterior"><input type="radio" name="condicion_docente" value="anterior"><strong><span class="dot"></span>Dicté clases en años anteriores</strong><em>No en el ciclo actual</em></label>
           <label class="chip k-primera"><input type="radio" name="condicion_docente" value="primera"><strong><span class="dot"></span>Es mi primera vez</strong><em>Nunca dicté clases en la Escuela</em></label>
         </div>
         <div class="grid" style="margin-top:16px">
           <label class="f full hidden" id="matActWrap"><span>Materia/s que dicta actualmente</span><input name="materia_actual" placeholder="Ej.: Defensa Policial"></label>
-          <div class="full">
-            <label class="f" style="margin-bottom:0"><span>Materia/s que le interesa dictar en 2027</span></label>
+          <div class="full" id="matBlock">
+            <label class="f" style="margin-bottom:0"><span class="solo-doc">Materia/s que le interesa dictar en 2027</span><span class="solo-pro">Materia/s que le interesa dictar <b style="color:var(--err)">*</b></span></label>
             <div class="ms" id="msMat">
               <button type="button" class="ms-btn" id="msBtn" onclick="toggleMs()"><span id="msTxt">Seleccioná una o más materias</span><i>▾</i></button>
               <div class="ms-pop hidden" id="msPop">
@@ -546,9 +597,9 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
           </div>
           <label class="f full hidden" id="otraWrap"><span>Nombre de la otra materia</span><input name="materia_otra" placeholder="Escribí el nombre de la materia"></label>
           <div class="sub">Formación</div>
-          <label class="f full"><span>Último título obtenido</span><input name="titulo" placeholder="Ej.: Profesor/a en Educación Física · Abogado/a · Téc. Sup. en Seguridad"></label>
+          <label class="f full"><span>Último título obtenido</span><input name="titulo" placeholder="Ej.: Profesor/a en Educación Física · Abogado/a · Téc. Sup. en Seguridad" data-ph-pro="Ej.: Lic. en Psicopedagogía · Lic. en Psicología · Prof. en Ciencias de la Educación"></label>
           <label class="f full"><span>Cursos realizados</span><textarea name="cursos" placeholder="Cursos, capacitaciones o especializaciones"></textarea></label>
-          <label class="f full"><span>Otra experiencia docente</span><textarea name="experiencia" placeholder="Si dictaste clases en otras instituciones: dónde, qué materias y durante cuánto tiempo"></textarea></label>
+          <label class="f full"><span class="solo-doc">Otra experiencia docente</span><span class="solo-pro">Experiencia profesional</span><textarea name="experiencia" placeholder="Si dictaste clases en otras instituciones: dónde, qué materias y durante cuánto tiempo"></textarea></label>
         </div>
       </div>
 
@@ -561,15 +612,22 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
       <div class="card st hidden" data-step="4">
         <div class="st-h"><span class="k">5</span><div><h2>Confirmación</h2><p>Revisá tus datos antes de enviar.</p></div></div>
         <dl class="resumen" id="resumen"></dl>
-        <div class="lbl">Condiciones del ejercicio docente — ciclo lectivo 2027:</div>
-        <div class="comp">
+        <div class="lbl solo-pro">Condiciones — ciclo lectivo 2027:</div>
+        <div class="comp solo-pro">
+          <div><i>1</i><span>Seré convocado/a a una <b>entrevista personal</b> con la Secretaría Académica, en la que podré presentar en forma presencial la documentación que no haya adjuntado.</span></div>
+          <div><i>2</i><span>Si me incorporo, suscribiré el <b>contrato</b> y el <b>acta acuerdo</b> correspondientes.</span></div>
+          <div><i>3</i><span>Coordinaré mis tareas con la Secretaría Académica y, si dicto clases, remitiré <b>semanalmente la planificación</b>.</span></div>
+          <div><i>4</i><span>Participaré de las <b>jornadas periódicas de trabajo</b> a cargo del Jefe de la Secretaría Académica del DCFyCCCO, junto con personal del Departamento.</span></div>
+        </div>
+        <div class="lbl solo-doc">Condiciones del ejercicio docente — ciclo lectivo 2027:</div>
+        <div class="comp solo-doc">
           <div><i>1</i><span>Seré convocado/a a una <b>entrevista personal</b> con la Secretaría Académica, en la que podré presentar en forma presencial la documentación que no haya adjuntado.</span></div>
           <div><i>2</i><span>Suscribiré el <b>contrato</b> y el <b>acta acuerdo</b> correspondientes, tanto si continúo como si me incorporo.</span></div>
           <div><i>3</i><span>Remitiré <b>semanalmente la planificación</b> de mis clases a la Secretaría Académica.</span></div>
           <div><i>4</i><span>Participaré de las <b>jornadas periódicas de trabajo</b> a cargo del Jefe de la Secretaría Académica del DCFyCCCO, junto con personal del Departamento.</span></div>
         </div>
         <label class="f" style="margin:6px 0 18px"><span>Opinión y/u observaciones <span class="opc">(opcional)</span></span><textarea name="observaciones" placeholder="Podés dejarnos tu opinión o cualquier observación que quieras compartir"></textarea></label>
-        <label class="check" id="chk1"><input type="checkbox" id="acepto1">Tomo conocimiento de las condiciones del ejercicio docente para el ciclo lectivo 2027 (clases presenciales de marzo a diciembre, distribuidas en 10 secciones, por la mañana y/o tarde).</label>
+        <label class="check" id="chk1"><input type="checkbox" id="acepto1"><span class="solo-doc">Tomo conocimiento de las condiciones del ejercicio docente para el ciclo lectivo 2027 (clases presenciales de marzo a diciembre, distribuidas en 10 secciones, por la mañana y/o tarde).</span><span class="solo-pro">Tomo conocimiento de las condiciones de la convocatoria para el ciclo lectivo 2027 (cursado presencial de marzo a diciembre, por la mañana y/o tarde).</span></label>
         <label class="check" id="chk2"><input type="checkbox" id="acepto2">Declaro que los datos y la documentación son verídicos y presto conformidad para su uso exclusivo por la Secretaría Académica del DCFyCCCO.</label>
       </div>
 
@@ -588,7 +646,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
     <p style="color:var(--mut);max-width:460px;margin:0 auto 20px" id="okTxt"></p>
     <div id="okPend"></div>
     <div class="nota" style="text-align:left;max-width:460px;margin:0 auto 18px">La Secretaría Académica analizará tu registro y se comunicará con vos para coordinar la entrevista personal y las instancias siguientes.</div>
-    <p class="lema2">Detrás de cada Agente de Seguridad, <span>hay un docente que lo formó.</span></p>
+    <p class="lema2 solo-doc">Detrás de cada Agente de Seguridad, <span>hay un docente que lo formó.</span></p><p class="lema2 solo-pro">Acompañar cada trayectoria, <span>fortalecer cada formación.</span></p>
     <p style="color:var(--mut);font-size:13px;margin-bottom:18px">Hacé una captura de pantalla para conservar el comprobante.</p>
     <button class="btn ghost" onclick="location.reload()">Volver al inicio</button>
   </section>
@@ -644,6 +702,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
         <button class="btn sm ghost" onclick="salir()">Salir</button>
       </div>
     </div>
+    <div class="ptabs" id="pTabs"></div>
     <div class="stats" id="stats"></div>
     <div class="tools">
       <input class="q" id="fQ" placeholder="Buscar por nombre, LP, DNI, materia, curso, unidad…">
@@ -688,7 +747,10 @@ const ESTADOS = ['pendiente','preseleccionado','entrevistado','designado','desca
 const SIT_TXT = {actividad:'En actividad', retirado:'Retirado/a', civil:'Civil'};
 const COND_TXT = {actual:'Dicta actualmente', anterior:'Dictó en años anteriores', primera:'Primera vez', continua:'Dicta actualmente', nuevo:'Primera vez'};
 const condK = c => ({continua:'actual', nuevo:'primera'})[c] || c || '';
-const MATERIAS = ['Educación Física Policial','Defensa Policial','Doctrina e Identidad Profesional','Manejo de Armas de Fuego, Tiro y Equipamiento','Alfabetización Académica y Estrategias Comunicacionales','Tránsito y Conducción Vehicular Policial','Marco Legal de Actuación Policial','Seguridad Pública y Estrategias de Intervención Preventiva','Abordaje y Resolución Alternativa de Conflictos','Prevención Integral del Delito','Problemática Delictual','Técnicas de Investigación Criminal','Actuación Policial Frente a Emergencias y Siniestros','Derechos Humanos','Legislación Policial','Procedimientos Policiales','Perspectivas de Género y Diversidad'];
+const PRO = document.documentElement.dataset.conv === 'pro';
+const MATERIAS_PRO = ['Doctrina e Identidad Profesional','Alfabetización Académica y Estrategias Comunicacionales','Derechos Humanos','Perspectivas de Género y Diversidad','Educación Física Policial'];
+const MATERIAS_DOC = ['Educación Física Policial','Defensa Policial','Doctrina e Identidad Profesional','Manejo de Armas de Fuego, Tiro y Equipamiento','Alfabetización Académica y Estrategias Comunicacionales','Tránsito y Conducción Vehicular Policial','Marco Legal de Actuación Policial','Seguridad Pública y Estrategias de Intervención Preventiva','Abordaje y Resolución Alternativa de Conflictos','Prevención Integral del Delito','Problemática Delictual','Técnicas de Investigación Criminal','Actuación Policial Frente a Emergencias y Siniestros','Derechos Humanos','Legislación Policial','Procedimientos Policiales','Perspectivas de Género y Diversidad'];
+const MATERIAS = PRO ? MATERIAS_PRO : MATERIAS_DOC;
 const norm = s => (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const fDia = s => s ? String(s).slice(0,10).split('-').reverse().join('/') : '';
 const edad = s => { if(!s) return ''; const n = new Date(s+'T12:00:00'), h = new Date(); let e = h.getFullYear()-n.getFullYear(); if(h < new Date(h.getFullYear(), n.getMonth(), n.getDate())) e--; return e; };
@@ -711,6 +773,7 @@ const GRUPOS = {
   venc: {t:'Documentación con vencimiento', e:'Opcional al registrarte', d:'Como tienen vencimiento, se presentan con la fecha más cercana al inicio del cursado. Podés adjuntarlos ahora o presentarlos en forma presencial el día de la entrevista.'},
   opc:  {t:'Opcional', e:'Opcional', d:''}
 };
+if(PRO){ GRUPOS.cv.e = 'Opcional'; GRUPOS.cv.d = 'Podés adjuntar tu Currículum Vitae.'; GRUPOS.ya.e = 'Documentación personal'; }
 const CHECK = CATS.filter(c=>c.g==='ya'||c.g==='venc');
 function docEstado(d){
   const tiene = new Set((d.docs||[]).map(x=>x.cat));
@@ -745,7 +808,7 @@ async function leerConfig(){
 
 /* ===================== FORMULARIO ===================== */
 const frm = $('#frm');
-const PASOS = ['Datos personales','Situación y datos laborales','Experiencia y materias','Documentación','Confirmación'];
+const PASOS = PRO ? ['Datos personales','Datos laborales','Perfil y formación','Documentación','Confirmación'] : ['Datos personales','Situación y datos laborales','Experiencia y materias','Documentación','Confirmación'];
 let paso = 0;
 
 function empezar(){
@@ -794,8 +857,14 @@ function validarPaso(n){
     if(frm.email.value.trim() && !/^\S+@\S+\.\S+$/.test(frm.email.value.trim())) marcar(frm.email);
   }
   if(n===1){
+    if(PRO && !frm.situacion.value){ frm.querySelector('[name=situacion][value=civil]').checked = true; actualizarSituacion(); }
     if(!frm.situacion.value) marcar($('#sitChips'));
     if(frm.fecha_ingreso.value && new Date(frm.fecha_ingreso.value) > new Date()) marcar(frm.fecha_ingreso);
+  }
+  if(n===2 && PRO){
+    const pf = perfilesSel();
+    if(!pf.length) marcar($('#perfChips'));
+    if(pf.includes('Dictado de clases') && !MATSEL.size) marcar($('#msMat'));
   }
   if(n===4){ ['1','2'].forEach(i => { if(!$('#acepto'+i).checked) marcar($('#chk'+i)); }); }
   return ok;
@@ -823,7 +892,7 @@ frm.querySelectorAll('[name=situacion]').forEach(r=>r.addEventListener('change',
 
 /* ---------- selector de materias ---------- */
 const MATSEL = new Set();
-$('#msList').innerHTML = MATERIAS.map((m,i)=>`<label><input type="checkbox" value="${i}" onchange="selMat(${i},this.checked)">${m}</label>`).join('') + `<label style="border-top:1px solid var(--line);border-radius:0 0 12px 12px;margin-top:4px"><input type="checkbox" id="msOtra" onchange="selOtra(this.checked)">Otra (escribir el nombre)</label>`;
+$('#msList').innerHTML = MATERIAS.map((m,i)=>`<label><input type="checkbox" value="${i}" onchange="selMat(${i},this.checked)">${m}</label>`).join('') + `<label style="border-top:1px solid var(--line);border-radius:0 0 12px 12px;margin-top:4px${PRO?';display:none':''}"><input type="checkbox" id="msOtra" onchange="selOtra(this.checked)">Otra (escribir el nombre)</label>`;
 function selOtra(on){ $('#msOtra').checked = on; $('#otraWrap').classList.toggle('hidden', !on); if(!on) frm.materia_otra.value=''; pintarMs(); if(on) setTimeout(()=>frm.materia_otra.focus(),50); }
 frm.materia_otra.addEventListener('input', pintarMs);
 function toggleMs(abrirlo){
@@ -847,7 +916,27 @@ function materiasTxt(){
   return [...MATERIAS.filter(m=>MATSEL.has(m)), ...(o ? ['Otra: '+o] : [])].join('; ');
 }
 frm.querySelectorAll('[name=situacion]').forEach(r=>r.addEventListener('change', actualizarSituacion));
+/* ---------- convocatoria Profesionales de la Educación ---------- */
+function perfilesSel(){ return [...frm.querySelectorAll('[name=perfil]:checked')].map(x=>x.value); }
+function pintarPerfiles(){
+  if(!PRO) return;
+  const dict = perfilesSel().includes('Dictado de clases');
+  $('#matBlock').classList.toggle('hidden', !dict);
+  if(!dict){ [...MATSEL].forEach(m => selMat(MATERIAS.indexOf(m), false)); }
+}
+frm.querySelectorAll('[name=perfil]').forEach(r=>r.addEventListener('change', () => { $('#perfChips').classList.remove('bad'); pintarPerfiles(); }));
+if(PRO){
+  frm.querySelector('[name=situacion][value=civil]').checked = true;
+  const t = frm.titulo; if(t && t.dataset.phPro) t.placeholder = t.dataset.phPro;
+  frm.experiencia.placeholder = 'Dónde trabajaste o trabajás, en qué funciones y durante cuánto tiempo';
+  document.title = 'Profesionales de la Educación 2027 · DCFyCCCO';
+  pintarPerfiles();
+}
 actualizarSituacion();
+if(PRO){
+  $('#lblUnidad').innerHTML = 'Establecimiento o institución donde trabaja <small style="font-weight:500;color:var(--mut)">(si corresponde)</small>';
+  $('#lblUDom').innerHTML = 'Domicilio del establecimiento <small style="font-weight:500;color:var(--mut)">(si corresponde)</small>';
+}
 
 /* ---------- subida de documentación ---------- */
 const BOX = {r:Object.fromEntries(CATS.map(c=>[c.id,[]])), c:Object.fromEntries(CATS.map(c=>[c.id,[]]))};
@@ -931,10 +1020,10 @@ function armarResumen(){
   const pend = CHECK.filter(c=>!BOX.r[c.id].length && !(EDIT && EDIT.cats.includes(c.id))).map(c=>CAT_CORTO[c.id]);
   const fila = (t,x) => x ? `<dt>${t}</dt><dd>${esc(x)}</dd>` : '';
   $('#resumen').innerHTML =
-    fila('Docente', `${v('apellido').toUpperCase()}, ${v('nombre')}`) + fila('D.N.I.', v('dni')) +
+    fila(PRO?'Profesional':'Docente', `${v('apellido').toUpperCase()}, ${v('nombre')}`) + fila('D.N.I.', v('dni')) +
     fila('Nacimiento', v('fecha_nac') ? `${fDia(v('fecha_nac'))} (${edad(v('fecha_nac'))} años)` : '') +
     fila('Domicilio', [v('domicilio'), v('ciudad')].filter(Boolean).join(' · ')) +
-    fila('Situación', [SIT_TXT[s], s!=='civil'?v('jerarquia'):'', v('lp')?'L.P. '+v('lp'):''].filter(Boolean).join(' · ')) +
+    (PRO ? fila('Perfil', perfilesSel().join(' · ')) + fila('Matrícula', v('matricula')) : fila('Situación', [SIT_TXT[s], s!=='civil'?v('jerarquia'):'', v('lp')?'L.P. '+v('lp'):''].filter(Boolean).join(' · '))) +
     fila('Lugar laboral', [v('unidad'), v('cargo')].filter(Boolean).join(' · ')) +
     fila('Contacto', [v('telefono'), v('email')].filter(Boolean).join(' · ')) +
     fila('Experiencia', c ? COND_TXT[c] + (c==='actual' && v('materia_actual') ? ' — '+v('materia_actual') : '') : '') +
@@ -964,7 +1053,8 @@ async function enviar(){
       unidad_domicilio:v('unidad_domicilio'), fecha_ingreso:v('fecha_ingreso'), cargo:v('cargo'), horario:v('horario'),
       condicion_docente:frm.condicion_docente.value, materia_actual: frm.condicion_docente.value==='actual' ? v('materia_actual') : '',
       titulo:v('titulo'), cursos:v('cursos'), materias:materiasTxt(),
-      experiencia:v('experiencia'), observaciones:v('observaciones'), docs, carpeta, acepta:true
+      experiencia:v('experiencia'), observaciones:v('observaciones'), docs, carpeta, acepta:true,
+      convocatoria: PRO ? 'profesionales' : 'docente', perfiles: PRO ? perfilesSel().join('; ') : '', matricula: PRO ? v('matricula') : ''
     };
     const {data, error} = EDIT
       ? await sb.rpc('conv_actualizar', {p_dni:EDIT.dni, p_nro:EDIT.nro, p})
@@ -984,6 +1074,7 @@ async function enviar(){
     $('#okNro').textContent = '#'+pad(nro);
     $('#okTxt').textContent = EDIT
       ? `${v('nombre').trim()} ${v('apellido').trim()}, los cambios quedaron guardados. Tu número de registro se mantiene.`
+      : PRO ? `${v('nombre').trim()} ${v('apellido').trim()}, tus datos quedaron guardados en la convocatoria de Profesionales de la Educación del DCFyCCCO.`
       : `${v('nombre').trim()} ${v('apellido').trim()}, tus datos quedaron guardados en la base docente del DCFyCCCO.`;
     $('#okPend').innerHTML = pend.length ? `<div class="nota" style="text-align:left;max-width:460px;margin:0 auto 14px"><b>Documentación pendiente:</b> ${pend.map(c=>CAT_CORTO[c.id]).join(', ')}.<br>Podés presentarla en forma presencial el día de la entrevista personal.</div>` : '';
     $('#vOk').classList.remove('hidden');
@@ -1120,39 +1211,52 @@ async function cargar(){
 }
 
 let FCOND = '';
+let TAB = (()=>{ try{ return localStorage.getItem('reg-doc-tab')||'docente'; }catch(e){ return 'docente'; } })();
+const convDe = d => d.convocatoria==='profesionales' ? 'profesionales' : 'docente';
+const BASE = () => DATA.filter(d => convDe(d)===TAB);
+function setTab(t){ TAB = t; FCOND = ''; try{ localStorage.setItem('reg-doc-tab', t); }catch(e){} render(); }
 function setCond(k){ FCOND = FCOND===k ? '' : k; render(); }
 function filtrados(){
   const q = norm($('#fQ').value.trim());
-  return DATA.filter(d =>
+  return BASE().filter(d =>
     (!$('#fSit').value || d.situacion===$('#fSit').value) &&
     (!FCOND || condK(d.condicion_docente)===FCOND) &&
     (!$('#fMat').value || norm(d.materias).includes(norm($('#fMat').value))) &&
     (!$('#fEst').value || d.estado===$('#fEst').value) &&
     (!$('#fCiu').value || (d.ciudad||'').trim()===$('#fCiu').value) &&
     (!$('#fDoc').value || (docEstado(d).falta.length===0) === ($('#fDoc').value==='completa')) &&
-    (!q || norm([d.apellido,d.nombre,d.dni,d.lp,d.unidad,d.materias,d.materia_actual,d.cursos,d.titulo,d.jerarquia,d.ciudad,d.cargo,d.domicilio].join(' ')).includes(q)));
+    (!q || norm([d.apellido,d.nombre,d.dni,d.lp,d.perfiles,d.matricula,d.unidad,d.materias,d.materia_actual,d.cursos,d.titulo,d.jerarquia,d.ciudad,d.cargo,d.domicilio].join(' ')).includes(q)));
 }
 
 function render(){
-  const c = (k,v) => DATA.filter(d=>d[k]===v).length;
-  $('#stats').innerHTML = [
+  const nDoc = DATA.filter(d=>convDe(d)==='docente').length, nPro = DATA.length - nDoc;
+  $('#pTabs').innerHTML = `<button class="${TAB==='docente'?'on':''}" onclick="setTab('docente')">👥 Cuerpo Docente<b>${nDoc}</b></button><button class="${TAB==='profesionales'?'on':''}" onclick="setTab('profesionales')">🧩 Profesionales de la Educación<b>${nPro}</b></button>`;
+  const DATA_T = BASE(), PRO_T = TAB==='profesionales';
+  const c = (k,v) => DATA_T.filter(d=>d[k]===v).length;
+  const cp = p => DATA_T.filter(d=>(d.perfiles||'').includes(p)).length;
+  $('#stats').innerHTML = (PRO_T ? [
+    ['Registrados',DATA_T.length],['Psicopedagogía',cp('Psicopedagogía')],['Psicología',cp('Psicología')],
+    ['Dictado de clases',cp('Dictado de clases')],['Doc. completa',DATA_T.filter(d=>!docEstado(d).falta.length).length],['Convocados',c('estado','designado')]
+  ] : [
     ['Registrados',DATA.length],['En actividad',c('situacion','actividad')],['Retirados',c('situacion','retirado')],
-    ['Civiles',c('situacion','civil')],['Doc. completa',DATA.filter(d=>!docEstado(d).falta.length).length],['Convocados',c('estado','designado')]
-  ].map(([t,n])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
-  const cc = k => DATA.filter(d=>condK(d.condicion_docente)===k).length;
-  $('#cFil').innerHTML = `<button class="${FCOND?'':'on'}" onclick="setCond('')"><i></i>Todos <b>${DATA.length}</b></button>` +
+    ['Civiles',c('situacion','civil')],['Doc. completa',DATA_T.filter(d=>!docEstado(d).falta.length).length],['Convocados',c('estado','designado')]
+  ]).map(([t,n])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
+  const cc = k => DATA_T.filter(d=>condK(d.condicion_docente)===k).length;
+  $('#cFil').classList.toggle('hidden', PRO_T);
+  $('#cFil').innerHTML = `<button class="${FCOND?'':'on'}" onclick="setCond('')"><i></i>Todos <b>${DATA_T.length}</b></button>` +
     ['actual','anterior','primera'].map(k=>`<button class="k-${k} ${FCOND===k?'on':''}" onclick="setCond('${k}')"><i></i>${COND_TXT[k]} <b>${cc(k)}</b></button>`).join('');
   const L = filtrados();
-  $('#cnt').textContent = L.length===DATA.length ? `${L.length} docentes registrados` : `${L.length} de ${DATA.length} docentes`;
+  const qn = PRO_T ? 'profesionales' : 'docentes';
+  $('#cnt').textContent = L.length===DATA_T.length ? `${L.length} ${qn} registrados` : `${L.length} de ${DATA_T.length} ${qn}`;
   $('#list').innerHTML = L.length ? L.map(d => `
     <div class="pc k-${condK(d.condicion_docente)}" onclick="ver('${d.id}')">
       <div class="h"><div><div class="nm">${esc(d.apellido.toUpperCase())}, ${esc(d.nombre)}</div>
         <div class="meta">${d.lp?'LP '+esc(d.lp)+' · ':''}${d.jerarquia?esc(d.jerarquia)+' · ':''}${esc(d.ciudad)}</div></div>
-        <div class="pills"><span class="pill p-${d.situacion}">${SIT_TXT[d.situacion]}</span>${d.condicion_docente?`<span class="pill p-${condK(d.condicion_docente)}">${COND_TXT[d.condicion_docente]}</span>`:''}</div></div>
+        <div class="pills">${PRO_T ? (d.perfiles||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="pill p-perfil">${esc(x)}</span>`).join('') : `<span class="pill p-${d.situacion}">${SIT_TXT[d.situacion]}</span>`}${!PRO_T && d.condicion_docente?`<span class="pill p-${condK(d.condicion_docente)}">${COND_TXT[d.condicion_docente]}</span>`:''}</div></div>
       ${d.unidad?`<div class="meta">📍 ${esc(d.unidad)}</div>`:''}
-      <div class="mat">📚 ${esc(d.materias)}</div>
+      ${PRO_T ? (d.titulo?`<div class="mat">🎓 ${esc(d.titulo)}</div>`:'') + (d.materias?`<div class="mat">📚 ${esc(d.materias)}</div>`:'') : `<div class="mat">📚 ${esc(d.materias)}</div>`}
       <div class="ft"><span>#${pad(d.nro)} · ${fmtFecha(d.creado)} · ${(d.docs||[]).some(x=>x.cat==='cv') ? '<span class="dok">📋 CV</span> · ' : ''}${docEstado(d).exento ? '<span class="dok">📎 No requiere</span>' : `<span class="${docEstado(d).falta.length?'':'dok'}">📎 ${docEstado(d).ok}/${docEstado(d).tot}</span>`}</span><b class="e-${d.estado}">● ${EST_TXT[d.estado]||d.estado}</b></div>
-    </div>`).join('') : '<div class="empty">No hay docentes que coincidan.</div>';
+    </div>`).join('') : `<div class="empty">No hay ${PRO_T?'profesionales':'docentes'} que coincidan.</div>`;
 }
 ['fQ','fSit','fMat','fEst','fCiu','fDoc'].forEach(id => $('#'+id).addEventListener('input', render));
 
@@ -1171,12 +1275,13 @@ async function ver(id){
       <span style="color:var(--mut);font-size:13px">#${pad(d.nro)} · ${fmtFecha(d.creado)}</span></div>
     <h3 style="margin-top:12px">${esc(d.apellido.toUpperCase())}, ${esc(d.nombre)}</h3>
     <div class="fx-acts">
-      <button class="btn sm dark" id="bFicha" onclick="bajarFicha('${d.id}')">📄 Ficha del docente (PDF)</button>
+      <button class="btn sm dark" id="bFicha" onclick="bajarFicha('${d.id}')">📄 Ficha ${convDe(d)==='profesionales'?'del profesional':'del docente'} (PDF)</button>
       ${docs.some(x=>x.cat==='cv')?`<button class="btn sm ghost" id="bCV" onclick="bajarCV('${d.id}')">📋 Su Currículum Vitae</button>`:''}
       ${docs.length?`<button class="btn sm ghost" id="bZip" onclick="bajarZip('${d.id}')">📎 Su documentación (ZIP)</button>`:''}
       <button class="btn sm ghost" id="bLeg" onclick="bajarZip('${d.id}',true)">🗂 Legajo completo (ZIP)</button>
     </div>
     <dl class="dl">
+      ${convDe(d)==='profesionales'?`<dt>Convocatoria</dt><dd><b>Profesionales de la Educación</b></dd>`:''}${row('Perfil',d.perfiles)}${row('Matrícula profesional',d.matricula)}
       ${row('D.N.I.',d.dni)}${row('Nacimiento',d.fecha_nac?`${fDia(d.fecha_nac)} (${edad(d.fecha_nac)} años)`:'')}
       ${row('Domicilio',[d.domicilio,d.ciudad].filter(Boolean).join(' · '))}
       ${row('Jerarquía',d.jerarquia)}${row('L.P. N°',d.lp)}
@@ -1359,6 +1464,7 @@ async function borrar(id){
 }
 
 const linkPublico = () => new URL('./', location.href.split('#')[0]).href;
+const linkPro = () => new URL('profesionales.html', location.href.split('#')[0]).href;
 
 /* ---------- configuración inicial (config.js) ---------- */
 let CFGNEW = null;
@@ -1397,12 +1503,18 @@ function abrirConfig(){
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
     <h3 style="font-size:17px">Link para difundir</h3>
     <div class="row" style="margin:10px 0"><input readonly value="${esc(linkPublico())}" id="cLink" style="flex:1;min-width:0"><button class="btn sm" onclick="navigator.clipboard.writeText($('#cLink').value);toast('Link copiado')">Copiar</button></div>
-    <div style="text-align:center"><div id="qr"></div><br><button class="btn ghost sm" onclick="bajarQR()">⬇ Descargar QR</button></div>`);
+    <div style="text-align:center"><div id="qr"></div><br><button class="btn ghost sm" onclick="bajarQR()">⬇ Descargar QR</button></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    <h3 style="font-size:17px">Link · Profesionales de la Educación</h3>
+    <div class="row" style="margin:10px 0"><input readonly value="${esc(linkPro())}" id="cLinkPro" style="flex:1;min-width:0"><button class="btn sm" onclick="navigator.clipboard.writeText($('#cLinkPro').value);toast('Link copiado')">Copiar</button></div>
+    <div style="text-align:center"><div id="qrPro" style="background:#fff;padding:12px;border-radius:16px;display:inline-block;margin:10px 0"></div><br><button class="btn ghost sm" onclick="bajarQR('#qrPro','QR-Profesionales-Educacion-2027.png')">⬇ Descargar QR</button></div>`);
+  new QRCode($('#qrPro'), {text:linkPro(), width:220, height:220, colorDark:'#0A0A12', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
   new QRCode($('#qr'), {text:linkPublico(), width:220, height:220, colorDark:'#0A0A12', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
 }
-function bajarQR(){
-  const img = $('#qr img'), cv = $('#qr canvas');
-  const a = document.createElement('a'); a.download = 'QR-Registro-Docente-2027.png';
+function bajarQR(sel, nombre){
+  sel = typeof sel==='string' ? sel : '#qr';
+  const img = $(sel+' img'), cv = $(sel+' canvas');
+  const a = document.createElement('a'); a.download = nombre || 'QR-Registro-Docente-2027.png';
   a.href = (img && img.src && img.src.startsWith('data:')) ? img.src : cv.toDataURL('image/png'); a.click();
 }
 async function guardarConfig(){
@@ -1415,7 +1527,7 @@ async function guardarConfig(){
 
 function libroExcel(L){
   const filas = L.slice().sort((a,b)=>a.nro-b.nro).map(d => ({
-    'N.º':d.nro, 'Fecha de registro':fmtFecha(d.creado), 'Apellido':d.apellido, 'Nombre':d.nombre, 'D.N.I.':d.dni,
+    'N.º':d.nro, 'Convocatoria':convDe(d)==='profesionales'?'Profesionales de la Educación':'Cuerpo Docente', 'Perfil':d.perfiles||'', 'Matrícula profesional':d.matricula||'', 'Fecha de registro':fmtFecha(d.creado), 'Apellido':d.apellido, 'Nombre':d.nombre, 'D.N.I.':d.dni,
     'Fecha de nacimiento':fDia(d.fecha_nac), 'Edad':edad(d.fecha_nac), 'Domicilio':d.domicilio||'', 'Localidad':d.ciudad,
     'Teléfono':d.telefono, 'Correo':d.email||'',
     'Situación':SIT_TXT[d.situacion], 'Jerarquía':d.jerarquia||'', 'L.P. N°':d.lp||'',
@@ -1436,7 +1548,7 @@ function libroExcel(L){
 function exportar(){
   const L = filtrados();
   if(!L.length) return toast('No hay datos para exportar');
-  XLSX.writeFile(libroExcel(L), `Registro_Docente_2027_${new Date().toISOString().slice(0,10)}.xlsx`);
+  XLSX.writeFile(libroExcel(L), `${TAB==='profesionales'?'Profesionales_de_la_Educacion':'Registro_Docente'}_2027_${new Date().toISOString().slice(0,10)}.xlsx`);
 }
 
 /* ---------- descargar TODA la documentación ---------- */
@@ -1553,12 +1665,12 @@ async function instalar(){ if(!instEv) return; instEv.prompt(); await instEv.use
 if(ES_APP && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ===================== COLORES ===================== */
-const COLORES = {turquesa:'Turquesa',violeta:'Violeta',azul:'Azul',esmeralda:'Esmeralda',atardecer:'Atardecer',rosa:'Rosa',grafito:'Grafito'};
+const COLORES = {lila:'Violeta y lila',turquesa:'Turquesa',violeta:'Violeta',azul:'Azul',esmeralda:'Esmeralda',atardecer:'Atardecer',rosa:'Rosa',grafito:'Grafito'};
 function setTema(t){
   const d = document.documentElement;
   if(t.mode) d.dataset.mode = t.mode;
   if(t.color) d.dataset.color = t.color;
-  try{ localStorage.setItem('reg-doc-tema-v19', JSON.stringify({mode:d.dataset.mode, color:d.dataset.color})); }catch(e){}
+  try{ localStorage.setItem('reg-doc-tema-v19'+(document.documentElement.dataset.conv==='pro'?'-pro':''), JSON.stringify({mode:d.dataset.mode, color:d.dataset.color})); }catch(e){}
   pintarTema();
 }
 function pintarTema(){
