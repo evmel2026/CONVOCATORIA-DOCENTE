@@ -693,6 +693,7 @@ html[data-conv=pro] .solo-doc{display:none!important}
         <button class="btn sm ghost" onclick="cargar()">↻ Actualizar</button>
         <button class="btn sm ghost" onclick="abrirConfig()">⚙ Registro y link</button>
         <button class="btn sm dark" onclick="exportar()">⬇ Excel</button>
+        <button class="btn sm dark" onclick="abrirImpresion()">🖨 Imprimir fichas</button>
         <button class="btn sm dark" onclick="bajarTodo()">⬇ Toda la documentación</button>
         <button class="btn sm dark" id="bCVs" onclick="bajarCVs()">📋 Todos los CV</button>
         <button class="btn sm ghost" onclick="abrirClave()">🔑 Contraseña</button>
@@ -1273,6 +1274,7 @@ async function ver(id){
       <span style="color:var(--mut);font-size:13px">#${pad(d.nro)} · ${fmtFecha(d.creado)}</span></div>
     <h3 style="margin-top:12px">${esc(d.apellido.toUpperCase())}, ${esc(d.nombre)}</h3>
     <div class="fx-acts">
+      <button class="btn sm dark" onclick="imprimirFichas([DATA.find(x=>x.id==='${d.id}')],'legal',true)">🖨 Imprimir (1 hoja oficio)</button>
       <button class="btn sm dark" id="bFicha" onclick="bajarFicha('${d.id}')">📄 Ficha ${convDe(d)==='profesionales'?'del profesional':'del docente'} (PDF)</button>
       ${docs.some(x=>x.cat==='cv')?`<button class="btn sm ghost" id="bCV" onclick="bajarCV('${d.id}')">📋 Su Currículum Vitae</button>`:''}
       ${docs.length?`<button class="btn sm ghost" id="bZip" onclick="bajarZip('${d.id}')">📎 Su documentación (ZIP)</button>`:''}
@@ -1632,6 +1634,98 @@ async function bajarTodo(){
     ov.close();
     toast(fallas ? `Descarga lista. ${fallas} archivo(s) no se pudieron descargar.` : 'Descarga lista');
   }catch(e){ console.error(e); ov.close(); toast('No se pudo completar la descarga'); }
+}
+
+
+/* ============================================================
+   IMPRESIÓN DE FICHAS · 1 hoja por persona, margen para carpeta
+   ============================================================ */
+function abrirImpresion(){
+  const L = filtrados().slice().sort((a,b)=>a.nro-b.nro);
+  if(!L.length) return toast('No hay registros para imprimir');
+  const quien = TAB==='profesionales' ? 'profesional' : 'docente';
+  abrir(`<h3>🖨 Imprimir fichas</h3>
+    <p style="color:var(--mut);margin:6px 0 16px">Se imprime <b>una hoja por ${quien}</b> (${L.length} en total${L.length<BASE().length?', según los filtros aplicados':''}). Si la ficha es larga, la letra se achica sola para que entre completa.</p>
+    <div class="lbl">Tamaño de hoja</div>
+    <div class="row" style="gap:8px;margin:6px 0 14px">
+      <label class="chip" style="flex:1"><input type="radio" name="impTam" value="legal" checked><strong>Oficio</strong><em>216 × 356 mm</em></label>
+      <label class="chip" style="flex:1"><input type="radio" name="impTam" value="A4"><strong>A4</strong><em>210 × 297 mm</em></label>
+    </div>
+    <label class="check" style="margin-bottom:16px"><input type="checkbox" id="impMarg" checked>Dejar margen izquierdo de 3 cm para agujerear y archivar en carpeta</label>
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" onclick="cerrar()">Cancelar</button><button class="btn" onclick="imprimirFichas(filtrados().slice().sort((a,b)=>a.nro-b.nro), document.querySelector('[name=impTam]:checked').value, $('#impMarg').checked)">🖨 Imprimir ${L.length}</button></div>`);
+}
+function fichaHoja(d){
+  const e = v => esc(v ?? '');
+  const f = (t,v,full) => v ? `<div class="c${full?' full':''}"><span>${t}</span><b>${e(v)}</b></div>` : '';
+  const sec = (t,cont) => cont.trim() ? `<section><h4>${t}</h4><div class="g">${cont}</div></section>` : '';
+  const de = docEstado(d), pro = convDe(d)==='profesionales';
+  const mats = (d.materias||'').split(';').map(x=>x.trim()).filter(Boolean).join(' · ');
+  const chk = (ok,t) => `<div class="${ok?'si':'no'}"><i>${ok?'✓':'—'}</i>${t}</div>`;
+  const docs = `<div class="ck">${chk(de.tiene.has('cv'),'Currículum Vitae')}${de.exento?'<div class="no"><i>·</i>Documentación personal: no corresponde (en actividad)</div>':CHECK.map(c=>chk(de.tiene.has(c.id),c.t)).join('')}</div>`;
+  return `<div class="hoja"><div class="in">
+   <header>${ESC_IMP.map(s=>`<img src="${s}">`).join('')}
+    <div class="t"><small>Secretaría Académica · DCFyCCCO</small><b>${pro?'Convocatoria Profesionales de la Educación 2027':'Registro Docente 2027'}</b><span>Departamento Centro de Formación y Capacitación Cutral-Có – Plaza Huincul</span></div>
+    <div class="nro"><small>Registro</small><b>#${pad(d.nro)}</b></div></header>
+   <h1>${e((d.apellido||'').toUpperCase())}, ${e(d.nombre)}</h1>
+   <div class="pl">${pro?(d.perfiles||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>`<span>${e(x)}</span>`).join(''):`<span>${SIT_TXT[d.situacion]||''}</span>${d.condicion_docente?`<span>${COND_TXT[d.condicion_docente]}</span>`:''}`}<span>Estado: ${EST_TXT[d.estado]||d.estado||''}</span><span>Registrado el ${fmtFecha(d.creado)}</span></div>
+   ${sec('Datos personales', f('D.N.I.',d.dni)+f('Fecha de nacimiento',d.fecha_nac?`${fDia(d.fecha_nac)} (${edad(d.fecha_nac)} años)`:'')+f('Teléfono / WhatsApp',d.telefono)+f('Correo electrónico',d.email)+f('Domicilio',d.domicilio)+f('Localidad',d.ciudad))}
+   ${sec(pro?'Datos laborales y perfil':'Situación y datos laborales', (pro?f('Perfil',(d.perfiles||'').replace(/;\s*/g,' · '))+f('Matrícula profesional',d.matricula):f('Situación',SIT_TXT[d.situacion])+f('Jerarquía',d.jerarquia)+f('L.P. N°',d.lp))+f(d.situacion==='actividad'?'Unidad':'Lugar laboral',d.unidad)+f('Domicilio laboral',d.unidad_domicilio)+f('Fecha de ingreso',fDia(d.fecha_ingreso))+f('Cargo o función',d.cargo)+f('Horario',d.horario))}
+   ${sec(pro?'Experiencia y materias':'Experiencia docente y materias', (pro?'':f('En la Escuela',COND_TXT[d.condicion_docente])+f('Materia/s que dicta',d.materia_actual))+f(pro?'Materia/s que le interesa dictar':'Materias de interés 2027',mats,true)+f(pro?'Experiencia profesional':'Otra experiencia docente',d.experiencia,true))}
+   ${sec('Formación', f('Último título',d.titulo,true)+f('Cursos realizados',d.cursos,true))}
+   ${sec('Documentación presentada', docs)}
+   ${d.observaciones?sec('Opinión y/u observaciones', `<p>${e(d.observaciones)}</p>`):''}
+   ${d.notas?sec('Notas internas de la Secretaría Académica', `<p>${e(d.notas)}</p>`):''}
+   <footer><span>Uso interno · Secretaría Académica DCFyCCCO</span><span>Impreso el ${fmtFecha(new Date())}</span></footer>
+  </div></div>`;
+}
+let ESC_IMP = [];
+function imprimirFichas(L, tam, margen){
+  ESC_IMP = [...document.querySelectorAll('.bar .esc img')].slice(0,2).map(i=>i.src);
+  const H = tam==='A4' ? 297 : 356, W = tam==='A4' ? 210 : 216;
+  const ml = margen ? 30 : 12;
+  const w = window.open('', '_blank');
+  if(!w) return toast('El navegador bloqueó la ventana: permití las ventanas emergentes e intentá de nuevo');
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Fichas · ${L.length}</title><style>
+  @page{size:${tam==='A4'?'A4':'legal'} portrait;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff;color:#0B2A33;font-family:Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hoja{width:${W}mm;height:${H-1}mm;padding:11mm 12mm 10mm ${ml}mm;page-break-after:always;break-after:page;overflow:hidden;position:relative}
+  .hoja:last-child{page-break-after:auto;break-after:auto}
+  .in{height:100%;display:flex;flex-direction:column;font-size:10.5pt}
+  header{display:flex;align-items:center;gap:3mm;border-bottom:.6mm solid #0E4552;padding-bottom:2.5mm}
+  header img{height:13mm}
+  header .t{flex:1}
+  header small{display:block;font-size:.72em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0F8F8A}
+  header b{display:block;font-size:1.15em;margin-top:.5mm}
+  header span{display:block;font-size:.75em;color:#5B7479;margin-top:.3mm}
+  .nro{text-align:right;border:.4mm solid #0E4552;border-radius:2mm;padding:1mm 3mm}
+  .nro small{letter-spacing:.12em}
+  .nro b{font-size:1.5em;margin:0}
+  h1{font-size:1.75em;margin-top:3mm;letter-spacing:-.01em;line-height:1.15}
+  .pl{display:flex;flex-wrap:wrap;gap:1.5mm;margin-top:1.8mm}
+  .pl span{font-size:.75em;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border:.3mm solid #9CCFCB;border-radius:9mm;padding:.6mm 2.4mm;color:#0B4F55}
+  section{margin-top:2.6mm;border:.3mm solid #C9E2E0;border-radius:2mm;break-inside:avoid}
+  h4{font-size:.74em;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#fff;background:#0E4552;padding:1.2mm 3mm;border-radius:1.6mm 1.6mm 0 0}
+  .g{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 5mm;padding:2mm 3mm}
+  .c span{display:block;font-size:.68em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5B7479}
+  .c b{display:block;font-weight:600;white-space:pre-wrap;word-break:break-word;line-height:1.3}
+  .full,.g p,.ck{grid-column:1/-1}
+  .g p{white-space:pre-wrap;line-height:1.35}
+  .ck{display:grid;grid-template-columns:1fr 1fr;gap:.8mm 5mm;font-size:.9em}
+  .ck div{display:flex;gap:1.6mm;align-items:center}
+  .ck i{font-style:normal;font-weight:700;width:3.6mm;height:3.6mm;border-radius:50%;display:inline-grid;place-items:center;font-size:.7em;flex:none}
+  .ck .si i{background:#16A34A;color:#fff}.ck .no{color:#8A9EA2}.ck .no i{border:.3mm solid #B9C8CA}
+  footer{margin-top:auto;padding-top:2mm;border-top:.3mm solid #E1EEEE;display:flex;justify-content:space-between;font-size:.7em;color:#7C9195}
+  .guia{position:absolute;left:${ml/2}mm;top:0;bottom:0;border-left:.2mm dashed #E3EAEA}
+  @media screen{body{background:#5b6b70;padding:8mm 0}.hoja{margin:0 auto 8mm;background:#fff;box-shadow:0 2mm 8mm rgba(0,0,0,.35)}}
+  </style></head><body>${L.map(fichaHoja).join('')}
+  <script>
+  // achica la letra de cada hoja hasta que entre completa
+  function ajustar(){document.querySelectorAll('.in').forEach(function(el){var t=10.5;el.style.fontSize=t+'pt';while((el.scrollHeight>el.clientHeight+1)&&t>6){t-=.25;el.style.fontSize=t+'pt';}});}
+  window.addEventListener('load',function(){ajustar();setTimeout(function(){window.print();},350);});
+  <\/script></body></html>`);
+  w.document.close();
+  cerrar();
 }
 
 /* ---------- cambiar contraseña ---------- */
